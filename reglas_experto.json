@@ -1,0 +1,104 @@
+{
+  "sistema": "Triaje_Clinico_Hibrido_v1",
+  "reglas": [
+    {
+      "id": "R01",
+      "descripcion": "Fiebre alta con tos seca sugiere infeccion respiratoria aguda",
+      "condiciones": [
+        {"variable": "fiebre", "operador": ">", "valor": 38.5},
+        {"variable": "tos_seca", "operador": "==", "valor": true}
+      ],
+      "conclusion": "sospecha_infeccion_respiratoria",
+      "confianza": 0.92
+    },
+    {
+      "id": "R02",
+      "descripcion": "Hiperglucemia en adulto mayor requiere valoracion prioritaria",
+      "condiciones": [
+        {"variable": "glucosa", "operador": ">", "valor": 180},
+        {"variable": "edad", "operador": ">=", "valor": 60}
+      ],
+      "conclusion": "riesgo_metabolico_alto",
+      "confianza": 0.88
+    },
+    {
+      "id": "R03",
+      "descripcion": "Presion arterial en rango de emergencia hipertensiva",
+      "condiciones": [
+        {"variable": "presion_sistolica", "operador": ">=", "valor": 180},
+        {"variable": "presion_diastolica", "operador": ">=", "valor": 120}
+      ],
+      "conclusion": "crisis_hipertensiva_emergencia",
+      "confianza": 0.97
+    },
+    {
+      "id": "R04",
+      "descripcion": "Hipotension acompanada de fiebre alta indica riesgo de choque septico",
+      "condiciones": [
+        {"variable": "presion_sistolica", "operador": "<", "valor": 90},
+        {"variable": "fiebre", "operador": ">=", "valor": 38.5}
+      ],
+      "conclusion": "alerta_posible_choque_septico",
+      "confianza": 0.96
+    },
+    {
+      "id": "R05",
+      "descripcion": "Hiperglucemia severa con fiebre sugiere descompensacion metabolica",
+      "condiciones": [
+        {"variable": "glucosa", "operador": ">=", "valor": 250},
+        {"variable": "fiebre", "operador": ">=", "valor": 38.0}
+      ],
+      "conclusion": "riesgo_cetoacidosis_o_descompensacion",
+      "confianza": 0.94
+    },
+    {
+      "id": "R06",
+      "descripcion": "Glucosa peligrosamente baja requiere atencion inmediata",
+      "condiciones": [
+        {"variable": "glucosa", "operador": "<", "valor": 70}
+      ],
+      "conclusion": "hipoglucemia_aguda",
+      "confianza": 0.91
+    },
+    {
+      "id": "R07",
+      "descripcion": "Fiebre muy elevada en adulto mayor aumenta riesgo de sepsis",
+      "condiciones": [
+        {"variable": "fiebre", "operador": ">=", "valor": 39.0},
+        {"variable": "edad", "operador": ">=", "valor": 65}
+      ],
+      "conclusion": "alerta_infeccion_severa_geriatrica",
+      "confianza": 0.93
+    },
+    {
+      "id": "R08",
+      "descripcion": "Hipertension sostenida etapa 2 sin crisis inmediata",
+      "condiciones": [
+        {"variable": "presion_sistolica", "operador": ">=", "valor": 140},
+        {"variable": "presion_diastolica", "operador": ">=", "valor": 90}
+      ],
+      "conclusion": "hipertension_etapa_2",
+      "confianza": 0.82
+    },
+    {
+      "id": "R09",
+      "descripcion": "Obesidad grado II o superior combinada con presion elevada",
+      "condiciones": [
+        {"variable": "bmi", "operador": ">=", "valor": 35.0},
+        {"variable": "presion_sistolica", "operador": ">=", "valor": 140}
+      ],
+      "conclusion": "riesgo_cardiovascular_elevado",
+      "confianza": 0.85
+    },
+    {
+      "id": "R10",
+      "descripcion": "Obesidad con glucosa alterada sugiere sindrome metabolico",
+      "condiciones": [
+        {"variable": "bmi", "operador": ">=", "valor": 30.0},
+        {"variable": "glucosa", "operador": ">=", "valor": 140}
+      ],
+      "conclusion": "sospecha_sindrome_metabolico",
+      "confianza": 0.78
+    }
+  ]
+}
